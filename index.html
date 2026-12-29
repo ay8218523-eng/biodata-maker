@@ -3,611 +3,611 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free & Royal Marriage Biodata Maker | हिंदी शादी बायोडाटा</title>
+  <meta name="description" content="Free & Royal Shadi Biodata Maker in Hindi & English with Voice Input, 33+ Templates, Instant PNG & PDF Download." />
+  <title>शादी बायोडाटा मेकर | Shadi Biodata Maker (Free & Royal)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
+    :root {
+      --bg: #fdf6ec;
+      --maroon: #821328;
+      --maroon-dark: #570a19;
+      --gold: #d4a03a;
+      --gold-light: #f5d882;
+      --text: #2c1e16;
+      --card: #ffffff;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
-      background: #f4f1ed;
-      color: #1f2937;
-      line-height: 1.5;
-    }
+    body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
     header {
-      background: linear-gradient(135deg, #7f1d1d, #9f1239);
-      color: #fff;
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon), var(--maroon-dark));
+      color: var(--gold-light);
       text-align: center;
-      padding: 18px 14px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+      padding: 18px 14px 14px;
+      border-bottom: 4px solid var(--gold);
     }
-    header h1 { font-size: 1.35rem; font-weight: 800; }
-    header p { font-size: 0.85rem; opacity: 0.94; margin-top: 3px; }
-    .notice {
-      background: #fef3c7;
-      color: #92400e;
-      text-align: center;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      border-bottom: 1px solid #fcd34d;
+    header h1 { font-size: clamp(1.35rem, 4vw, 2rem); font-weight: 700; }
+    header p { color: #fbecc7; font-size: 0.85rem; margin-top: 3px; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 10px;
     }
-    .layout {
-      max-width: 1140px;
-      margin: 16px auto;
-      padding: 0 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      align-items: start;
+    .lang-btn, .reset-btn {
+      border: 1.5px solid var(--gold-light); background: transparent; color: #fff;
+      padding: 5px 14px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; cursor: pointer;
     }
-    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+    .lang-btn.active { background: var(--gold-light); color: var(--maroon-dark); }
+    .reset-btn { border-color: #fca5a5; color: #fee2e2; }
+    .privacy-note {
+      background: #fef9c3; color: #713f12; text-align: center; font-size: 0.78rem;
+      padding: 6px 10px; border-bottom: 1px solid #fde68a;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 14px; }
+    .workspace { display: grid; grid-template-columns: 1fr 440px; gap: 18px; align-items: start; }
+    @media (max-width: 980px) { .workspace { grid-template-columns: 1fr; } }
     .panel {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      border: 1px solid #e5e7eb;
+      background: var(--card); border-radius: 12px; padding: 14px;
+      box-shadow: 0 4px 16px rgba(74, 24, 16, 0.08); border: 1px solid #ecd9b5; margin-bottom: 14px;
     }
     .panel h2 {
-      font-size: 1.05rem;
-      color: #7f1d1d;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid #fee2e2;
+      font-size: 1rem; color: var(--maroon); margin-bottom: 10px;
+      border-bottom: 1.5px solid #f2e2c4; padding-bottom: 5px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     }
     .sec-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #374151;
-      margin: 14px 0 6px;
-      background: #f9fafb;
-      padding: 5px 8px;
-      border-left: 3px solid #9f1239;
-      border-radius: 4px;
+      font-size: 0.84rem; font-weight: 700; color: var(--maroon);
+      border-left: 3px solid var(--maroon); padding-left: 7px; margin: 12px 0 8px;
     }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; color: #4b5563; }
-    input, textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      outline: none;
-      background: #fff;
-      font-family: inherit;
+    .voice-tip { font-size: 0.74rem; color: #6b4b3e; background: #fff7ed; padding: 5px 8px; border-radius: 6px; margin-bottom: 8px; border: 1px solid #fed7aa; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 2px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.76rem; font-weight: 600; color: #5b3a2e; }
+    .input-wrap { display: flex; gap: 4px; align-items: center; }
+    .input-wrap input, .input-wrap textarea, select {
+      flex: 1; width: 100%; padding: 7px 9px; border: 1px solid #d9c3a3;
+      border-radius: 7px; font-size: 0.83rem; font-family: inherit; background: #fffdf9;
     }
-    input:focus, textarea:focus { border-color: #9f1239; }
-
-    /* Theme Selector */
-    .theme-group-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #374151;
-      margin: 8px 0 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .input-wrap input:focus, .input-wrap textarea:focus, select:focus { outline: none; border-color: var(--gold); }
+    textarea { min-height: 50px; resize: vertical; }
+    .mic-btn {
+      width: 32px; height: 32px; border-radius: 7px; border: 1px solid #e0c39a;
+      background: #fff8eb; cursor: pointer; font-size: 0.9rem; flex-shrink: 0;
     }
-    .tag-free { background: #15803d; color: #fff; padding: 1px 7px; border-radius: 999px; font-size: 0.7rem; }
-    .tag-pro { background: linear-gradient(135deg, #b45309, #d97706); color: #fff; padding: 1px 7px; border-radius: 999px; font-size: 0.7rem; }
-    .themes {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
+    .mic-btn.listening { background: #dc2626; color: #fff; border-color: #b91c1c; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .ctrl-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
+    @media (max-width: 560px) { .ctrl-row { grid-template-columns: 1fr 1fr; } }
+    .custom-item { display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 6px; margin-bottom: 6px; }
+    .custom-item input { padding: 6px 8px; border: 1px solid #d9c3a3; border-radius: 6px; font-size: 0.8rem; }
+    .del-btn { background: #fee2e2; color: #991b1b; border: none; border-radius: 6px; padding: 0 9px; cursor: pointer; font-weight: 700; }
+    .add-btn {
+      background: #fff8eb; border: 1.5px dashed var(--gold); color: var(--maroon);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; margin-top: 4px;
     }
-    .theme-btn {
-      padding: 8px 10px;
-      border: 2px solid #e5e7eb;
-      border-radius: 10px;
-      background: #fff;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    /* Templates */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tab-btn {
+      border: 1px solid #c99b42; background: #fff8eb; color: #5b1822;
+      padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 0.74rem; cursor: pointer;
     }
-    .theme-btn.active { border-color: #7f1d1d; background: #fef2f2; color: #7f1d1d; }
-    .theme-btn.pro-btn { border-color: #fcd34d; background: #fffbeb; }
-    .theme-btn.pro-btn.active { border-color: #b45309; background: #fef3c7; color: #78350f; }
-    .price-pill {
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: #b45309;
-      color: #fff;
-      font-weight: 700;
+    .tab-btn.active { background: var(--maroon); color: var(--gold-light); border-color: var(--maroon); }
+    .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; }
+    .tpl-card {
+      border-radius: 8px; padding: 6px; cursor: pointer; border: 2px solid #eadcc5;
+      text-align: center; background: #fffaf0; transition: 0.15s;
     }
-
-    /* Action Buttons */
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .tpl-card.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212,160,58,0.4); }
+    .tpl-swatch { height: 28px; border-radius: 5px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+    .tpl-name { font-size: 0.68rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { display: inline-block; font-size: 0.64rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-top: 2px; }
+    .b-free { background: #dcfce7; color: #166534; }
+    .b-3 { background: #fef3c7; color: #92400e; }
+    .b-5 { background: #fce7f3; color: #9d174d; }
+    .b-20 { background: #3b0f18; color: #f5d07a; }
+    .b-ok { background: #dbeafe; color: #1e40af; }
+    /* Preview */
+    .preview-sticky { position: sticky; top: 10px; }
+    #biodata-sheet {
+      width: 100%; min-height: 520px; padding: 14px; border-radius: 8px;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16); font-size: 0.72rem;
+    }
+    .sheet-inner { flex: 1; padding: 14px; position: relative; overflow: hidden; }
+    .sheet-header { text-align: center; padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1.5px solid currentColor; }
+    .sheet-symbol { font-size: 1.35rem; line-height: 1.1; }
+    .sheet-heading { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .sheet-sub { font-size: 0.66rem; opacity: 0.85; }
+    .sheet-body { display: flex; gap: 10px; align-items: flex-start; }
+    .sheet-info { flex: 1; }
+    .photo-box {
+      width: 82px; height: 98px; overflow: hidden; flex-shrink: 0;
+      border: 2px solid currentColor; display: none; background: rgba(255,255,255,0.2);
+    }
+    .photo-box.circle { width: 84px; height: 84px; border-radius: 50%; }
+    .photo-box.arch { border-radius: 42px 42px 4px 4px; }
+    .photo-box.square { border-radius: 6px; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
+    .p-sec {
+      font-size: 0.71rem; font-weight: 700; margin: 7px 0 3px;
+      padding-bottom: 1px; border-bottom: 1px solid currentColor; opacity: 0.92;
+    }
+    .p-row { display: grid; grid-template-columns: 96px 1fr; gap: 4px; margin-bottom: 2px; line-height: 1.3; }
+    .wm-lock {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      pointer-events: none; opacity: 0.17; font-size: 1.5rem; font-weight: 800;
+      transform: rotate(-28deg); text-align: center;
+    }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .btn {
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #fff;
+      width: 100%; padding: 10px; border: none; border-radius: 8px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer; text-align: center;
     }
-    .btn-img { background: #15803d; }
-    .btn-pdf { background: #7f1d1d; }
-    .btn-unlock { background: linear-gradient(135deg, #b45309, #d97706); width: 100%; margin-top: 8px; }
-    .btn:hover { opacity: 0.92; }
-
-    /* Biodata Preview Base */
-    .preview-wrap { overflow-x: auto; position: relative; }
-    .biodata {
-      width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 22px 20px;
-      border-radius: 10px;
-      position: relative;
-      overflow: hidden;
-      background: #fffdf7;
-      border: 6px double #b45309;
-      color: #3f1d0b;
-    }
-    .bd-header { text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid #d97706; }
-    .bd-god { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px; }
-    .bd-title { font-size: 1.28rem; font-weight: 800; margin-top: 2px; }
-    .bd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-    .bd-top-info { flex: 1; }
-    .bd-photo {
-      width: 112px;
-      height: 136px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 3px solid #d97706;
-      background: #f3f4f6;
-      flex-shrink: 0;
-    }
-    .bd-sec {
-      font-size: 0.9rem;
-      font-weight: 800;
-      margin: 12px 0 6px;
-      padding-bottom: 2px;
-      border-bottom: 1.5px solid #d97706;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .bd-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; position: relative; z-index: 2; }
-    .bd-table td { padding: 3px 4px; vertical-align: top; }
-    .bd-table td.k { width: 41%; font-weight: 700; }
-    .bd-table td.sep { width: 4%; text-align: center; }
-
-    /* 4 FREE THEMES */
-    .theme-maroon { background: #fff9f5; border: 6px double #7f1d1d; color: #3b0a0a; }
-    .theme-maroon .bd-sec, .theme-maroon .bd-header { color: #7f1d1d; border-color: #d97706; }
-
-    .theme-cream { background: #fffdf5; border: 6px double #b45309; color: #451a03; }
-    .theme-cream .bd-sec, .theme-cream .bd-header { color: #92400e; border-color: #d97706; }
-
-    .theme-navy { background: #f8fafc; border: 6px double #1e3a8a; color: #0f172a; }
-    .theme-navy .bd-sec, .theme-navy .bd-header { color: #1e3a8a; border-color: #ca8a04; }
-    .theme-navy .bd-photo { border-color: #1e3a8a; }
-
-    .theme-clean { background: #ffffff; border: 2px solid #374151; color: #111827; }
-    .theme-clean .bd-sec, .theme-clean .bd-header { color: #111827; border-color: #9ca3af; }
-    .theme-clean .bd-photo { border-color: #374151; }
-
-    /* 3 PREMIUM ROYAL / FASHION THEMES */
-    .theme-velvet {
-      background: linear-gradient(160deg, #450a0a 0%, #7f1d1d 55%, #4c0519 100%);
-      border: 8px double #f59e0b;
-      color: #fef3c7;
-      box-shadow: inset 0 0 0 2px #fde68a;
-    }
-    .theme-velvet .bd-header { color: #fde68a; border-color: #f59e0b; }
-    .theme-velvet .bd-sec { color: #fcd34d; border-color: rgba(245, 158, 11, 0.65); }
-    .theme-velvet .bd-table td.k { color: #fde68a; }
-    .theme-velvet .bd-photo { border: 3px solid #f59e0b; border-radius: 50% 50% 8px 8px; }
-
-    .theme-emerald {
-      background: linear-gradient(160deg, #064e3b 0%, #065f46 55%, #022c22 100%);
-      border: 8px double #eab308;
-      color: #ecfdf5;
-      box-shadow: inset 0 0 0 2px #fde047;
-    }
-    .theme-emerald .bd-header { color: #fef08a; border-color: #eab308; }
-    .theme-emerald .bd-sec { color: #fde047; border-color: rgba(234, 179, 8, 0.65); }
-    .theme-emerald .bd-table td.k { color: #fef08a; }
-    .theme-emerald .bd-photo { border: 3px solid #eab308; border-radius: 14px; }
-
-    .theme-rosegold {
-      background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 50%, #fdf2f8 100%);
-      border: 8px double #be123c;
-      color: #4c0519;
-      box-shadow: inset 0 0 0 2px #f43f5e;
-    }
-    .theme-rosegold .bd-header { color: #9f1239; border-color: #e11d48; }
-    .theme-rosegold .bd-sec { color: #be123c; border-color: #fb7185; }
-    .theme-rosegold .bd-table td.k { color: #881337; }
-    .theme-rosegold .bd-photo { border: 3px solid #be123c; border-radius: 50% 50% 50% 50% / 14px 14px 14px 14px; }
-
-    /* Watermark for Locked Premium Preview */
-    .watermark {
-      display: none;
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      pointer-events: none;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: rgba(255,255,255,0.08);
-    }
-    .watermark span {
-      transform: rotate(-28deg);
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: rgba(255, 255, 255, 0.38);
-      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
-      letter-spacing: 2px;
-      border: 3px dashed rgba(255,255,255,0.45);
-      padding: 8px 18px;
-      border-radius: 8px;
-    }
-    .theme-rosegold .watermark span {
-      color: rgba(159, 18, 57, 0.28);
-      border-color: rgba(159, 18, 57, 0.35);
-      text-shadow: none;
-    }
-    .biodata.is-locked .watermark { display: flex; }
-
+    .btn-png { background: #15803d; color: #fff; }
+    .btn-pdf { background: var(--maroon); color: var(--gold-light); }
+    .btn-wa { background: #16a34a; color: #fff; grid-column: 1 / -1; text-decoration: none; display: block; }
+    .btn-lock { background: linear-gradient(135deg, #c9922b, #e7be62); color: #36130b; margin-top: 10px; }
     /* Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(20, 8, 10, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999;
     }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #fffaf0; width: 100%; max-width: 375px; border-radius: 14px;
+      border: 3px solid var(--gold); padding: 16px; text-align: center; position: relative;
     }
-    .modal h3 { color: #7f1d1d; margin-bottom: 6px; }
-    .modal p { font-size: 0.85rem; color: #4b5563; margin-bottom: 10px; }
-    .upi-box {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-      word-break: break-all;
-    }
-    .wa-btn {
-      display: block;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-    }
-    .close-btn {
-      background: #e5e7eb;
-      color: #111827;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    footer {
-      margin-top: 24px;
-      background: #111827;
-      color: #d1d5db;
-      text-align: center;
-      padding: 18px 14px;
-      font-size: 0.8rem;
-    }
-    footer a { color: #93c5fd; text-decoration: none; font-weight: 600; }
-
-    @media print {
-      body * { visibility: hidden; }
-      #biodataCard, #biodataCard * { visibility: visible; }
-      #biodataCard { position: fixed; left: 0; top: 0; width: 100%; max-width: none; box-shadow: none; }
-    }
+    .close-btn { position: absolute; top: 8px; right: 12px; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--maroon); }
+    .qr-wrap { background: #fff; border: 1.5px solid #e5d2ad; border-radius: 10px; padding: 8px; margin: 8px auto; width: 195px; }
+    .qr-wrap img { width: 100%; display: block; }
+    .pay-amt { display: inline-block; background: var(--maroon); color: var(--gold-light); padding: 3px 12px; border-radius: 999px; font-weight: 700; margin: 4px 0; }
+    .utr-input { width: 100%; padding: 8px; border: 1px solid #c99b42; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 6px; }
+    .msg-err { color: #b91c1c; font-size: 0.76rem; min-height: 18px; margin-top: 3px; }
+    footer { text-align: center; padding: 14px; font-size: 0.78rem; color: #f5d882; background: #1e1815; margin-top: 20px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>शादी बायोडाटा मेकर (Free & Royal)</h1>
-    <p>4 फ्री डिज़ाइन + 3 प्रीमियम रॉयल लुक • तुरंत Photo / PDF डाउनलोड</p>
-  </header>
-
-  <div class="notice">
-    🔒 <strong>गोपनीयता:</strong> आपका नाम, फोटो या जानकारी हमारे सर्वर पर सेव नहीं होती — सब कुछ सीधे आपके मोबाइल में बनता है।
+<header>
+  <h1 id="hdrTitle">शादी बायोडाटा मेकर (Free &amp; Royal)</h1>
+  <p id="hdrSub">33+ डिज़ाइन • हिंदी / English • बोलकर भरें • तुरंत PNG व PDF डाउनलोड</p>
+  <div class="top-bar">
+    <button class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+    <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+    <button class="reset-btn" onclick="resetAll()">↺ नया बायोडाटा / Reset</button>
   </div>
+</header>
+<div class="privacy-note" id="privNote">🔒 गोपनीयता: आपका नाम, फोटो और जानकारी हमारे सर्वर पर सेव नहीं होती — सब कुछ सीधे आपके मोबाइल में ऑटो-सेव होता है।</div>
 
-  <main class="layout">
-    <!-- FORM PANEL -->
-    <section class="panel">
-      <h2>1. अपनी जानकारी भरें</h2>
+<div class="container">
+  <div class="workspace">
+    <!-- Left Column: Form -->
+    <div>
+      <div class="panel">
+        <h2 id="formHeading">1. अपनी जानकारी भरें</h2>
+        <div class="voice-tip" id="voiceTip">🎤 हर खाने के बगल में माइक दबाकर बोलें और अपने-आप भरें। (अगर माइक काम न करे तो Chrome ब्राउज़र में खोलें।)</div>
 
-      <label>शीर्ष शुभ वाक्य</label>
-      <input id="fGod" type="text" value="॥ श्री गणेशाय नमः ॥" />
-
-      <div class="row">
-        <div>
-          <label>बायोडाटा शीर्षक</label>
-          <input id="fHeading" type="text" value="विवाह बायोडाटा" />
-        </div>
-        <div>
-          <label>अपनी फोटो चुनें</label>
-          <input id="fPhoto" type="file" accept="image/*" />
-        </div>
-      </div>
-
-      <div class="sec-title">व्यक्तिगत विवरण</div>
-      <div class="row">
-        <div><label>पूरा नाम</label><input id="fName" type="text" placeholder="जैसे: रोहित यादव" /></div>
-        <div><label>जन्म तिथि</label><input id="fDob" type="text" placeholder="जैसे: 15 अगस्त 2000" /></div>
-      </div>
-      <div class="row">
-        <div><label>जन्म समय</label><input id="fTime" type="text" placeholder="जैसे: सुबह 08:30 बजे" /></div>
-        <div><label>जन्म स्थान</label><input id="fPlace" type="text" placeholder="जैसे: जौनपुर, उ.प्र." /></div>
-      </div>
-      <div class="row">
-        <div><label>ऊँचाई</label><input id="fHeight" type="text" placeholder="जैसे: 5 फीट 7 इंच" /></div>
-        <div><label>रंग</label><input id="fColor" type="text" placeholder="जैसे: गोरा / साफ़" /></div>
-      </div>
-      <div class="row">
-        <div><label>धर्म / जाति</label><input id="fCaste" type="text" placeholder="जैसे: हिन्दू / ..." /></div>
-        <div><label>गोत्र / राशि (वैकल्पिक)</label><input id="fGotra" type="text" placeholder="जैसे: कश्यप / मेष" /></div>
-      </div>
-      <div class="row">
-        <div><label>शिक्षा</label><input id="fEdu" type="text" placeholder="जैसे: B.A. / MBA / B.Tech" /></div>
-        <div><label>नौकरी / व्यवसाय</label><input id="fJob" type="text" placeholder="जैसे: निजी कंपनी / सरकारी" /></div>
-      </div>
-      <label>वार्षिक आय (वैकल्पिक)</label>
-      <input id="fIncome" type="text" placeholder="जैसे: ₹5,00,000 प्रति वर्ष" />
-
-      <div class="sec-title">पारिवारिक विवरण</div>
-      <div class="row">
-        <div><label>पिता का नाम</label><input id="fFather" type="text" placeholder="पिता का नाम" /></div>
-        <div><label>पिता का व्यवसाय</label><input id="fFatherJob" type="text" placeholder="जैसे: किसान / व्यवसाय" /></div>
-      </div>
-      <div class="row">
-        <div><label>माता का नाम</label><input id="fMother" type="text" placeholder="माता का नाम" /></div>
-        <div><label>माता का कार्य</label><input id="fMotherJob" type="text" value="गृहिणी" /></div>
-      </div>
-      <div class="row">
-        <div><label>भाई (विवरण)</label><input id="fBrother" type="text" placeholder="जैसे: 1 भाई (विवाहित)" /></div>
-        <div><label>बहन (विवरण)</label><input id="fSister" type="text" placeholder="जैसे: 1 बहन (अविवाहित)" /></div>
-      </div>
-
-      <div class="sec-title">संपर्क विवरण</div>
-      <div class="row">
-        <div><label>मोबाइल नंबर</label><input id="fPhone" type="text" placeholder="10 अंकों का नंबर" /></div>
-        <div><label>मामा / ननिहाल (वैकल्पिक)</label><input id="fMama" type="text" placeholder="ग्राम / शहर का नाम" /></div>
-      </div>
-      <label>पूरा पता</label>
-      <textarea id="fAddress" rows="2" placeholder="ग्राम/मकान, पोस्ट, जिला, राज्य, पिनकोड"></textarea>
-    </section>
-
-    <!-- PREVIEW PANEL -->
-    <section class="panel">
-      <h2>2. डिज़ाइन चुनें और डाउनलोड करें</h2>
-
-      <div class="theme-group-label"><span class="tag-free">FREE</span> 4 फ्री डिज़ाइन (बिना वॉटरमार्क)</div>
-      <div class="themes">
-        <button class="theme-btn active" onclick="selectTheme('theme-maroon', 0, this)">मैरून व गोल्ड <span>फ्री</span></button>
-        <button class="theme-btn" onclick="selectTheme('theme-cream', 0, this)">क्रीम क्लासिक <span>फ्री</span></button>
-        <button class="theme-btn" onclick="selectTheme('theme-navy', 0, this)">रॉयल ब्लू <span>फ्री</span></button>
-        <button class="theme-btn" onclick="selectTheme('theme-clean', 0, this)">सिंपल प्रिंट <span>फ्री</span></button>
-      </div>
-
-      <div class="theme-group-label"><span class="tag-pro">PREMIUM</span> 3 शाही व फैशन लुक डिज़ाइन</div>
-      <div class="themes">
-        <button class="theme-btn pro-btn" onclick="selectTheme('theme-velvet', 9, this)">शाही वेलवेट <span class="price-pill">₹9</span></button>
-        <button class="theme-btn pro-btn" onclick="selectTheme('theme-emerald', 19, this)">फैशन एमरल्ड <span class="price-pill">₹19</span></button>
-        <button class="theme-btn pro-btn" onclick="selectTheme('theme-rosegold', 19, this)">रोज़ गोल्ड <span class="price-pill">₹19</span></button>
-      </div>
-
-      <div class="preview-wrap">
-        <div id="biodataCard" class="biodata theme-maroon">
-          <div class="watermark"><span>PREMIUM PREVIEW</span></div>
-          <div class="bd-header">
-            <div class="bd-god" id="pGod">॥ श्री गणेशाय नमः ॥</div>
-            <div class="bd-title" id="pHeading">विवाह बायोडाटा</div>
+        <div class="form-grid">
+          <div class="field">
+            <label data-hi="शीर्ष शुभ चिन्ह" data-en="Top Symbol">शीर्ष शुभ चिन्ह</label>
+            <select id="symbolSelect" onchange="updateStyle()">
+              <option value="🕉️">🕉️ ॐ / Om</option>
+              <option value="卐">卐 स्वस्तिक</option>
+              <option value="🪔">🪔 दीप / गणेश</option>
+              <option value="☪️">☪️ चाँद / बिस्मिल्लाह</option>
+              <option value="ੴ">ੴ एक ओंकार</option>
+              <option value="✝️">✝️ क्रॉस / Cross</option>
+              <option value="">कोई चिन्ह नहीं / None</option>
+            </select>
           </div>
-
-          <div class="bd-sec">व्यक्तिगत विवरण</div>
-          <div class="bd-top">
-            <div class="bd-top-info"><table class="bd-table" id="pPersonal"></table></div>
-            <img id="pPhoto" class="bd-photo" style="display:none;" alt="Photo" />
+          <div class="field">
+            <label data-hi="शीर्ष शुभ वाक्य" data-en="Top Blessing Text">शीर्ष शुभ वाक्य</label>
+            <div class="input-wrap"><input id="f_blessing" value="॥ श्री गणेशाय नमः ॥"><button class="mic-btn" type="button" onclick="startVoice('f_blessing', this)">🎤</button></div>
           </div>
+          <div class="field">
+            <label data-hi="बायोडाटा शीर्षक" data-en="Biodata Heading">बायोडाटा शीर्षक</label>
+            <div class="input-wrap"><input id="f_title" value="विवाह बायोडाटा"><button class="mic-btn" type="button" onclick="startVoice('f_title', this)">🎤</button></div>
+          </div>
+          <div class="field">
+            <label data-hi="अपनी फोटो चुनें (Optional)" data-en="Upload Photo (Optional)">अपनी फोटो चुनें (Optional)</label>
+            <input type="file" id="photoInput" accept="image/*" style="padding:4px;font-size:0.78rem;">
+          </div>
+        </div>
 
-          <div class="bd-sec">पारिवारिक विवरण</div>
-          <table class="bd-table" id="pFamily"></table>
+        <div class="ctrl-row">
+          <div class="field">
+            <label data-hi="फोटो फ्रेम" data-en="Photo Frame">फोटो फ्रेम</label>
+            <select id="photoFrame" onchange="updatePhotoStyle()">
+              <option value="square">चौकोर (Square)</option>
+              <option value="circle">गोल (Circle)</option>
+              <option value="arch">रॉयल आर्च (Arch)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-hi="फोटो ज़ूम" data-en="Photo Zoom">फोटो ज़ूम</label>
+            <input type="range" id="photoZoom" min="1" max="2" step="0.05" value="1" oninput="updatePhotoStyle()">
+          </div>
+          <div class="field">
+            <label data-hi="फोटो ऊपर-नीचे" data-en="Photo Position">फोटो ऊपर-नीचे</label>
+            <input type="range" id="photoPos" min="-30" max="30" step="2" value="0" oninput="updatePhotoStyle()">
+          </div>
+        </div>
 
-          <div class="bd-sec">संपर्क विवरण</div>
-          <table class="bd-table" id="pContact"></table>
+        <div class="sec-title" data-hi="व्यक्तिगत विवरण" data-en="Personal Details">व्यक्तिगत विवरण</div>
+        <div class="form-grid" id="personalFields"></div>
+
+        <div class="sec-title" data-hi="पारिवारिक विवरण" data-en="Family Details">पारिवारिक विवरण</div>
+        <div class="form-grid" id="familyFields"></div>
+
+        <div class="sec-title" data-hi="संपर्क विवरण" data-en="Contact Details">संपर्क विवरण</div>
+        <div class="form-grid" id="contactFields"></div>
+
+        <div class="sec-title" data-hi="अतिरिक्त विवरण (अपनी मर्ज़ी से जोड़ें)" data-en="Custom Fields (Optional)">अतिरिक्त विवरण (अपनी मर्ज़ी से जोड़ें)</div>
+        <div id="customFieldsWrap"></div>
+        <button type="button" class="add-btn" onclick="addCustomField()" id="addFieldBtn">+ नया विवरण जोड़ें</button>
+      </div>
+    </div>
+
+    <!-- Right Column: Templates + Preview -->
+    <div class="preview-sticky">
+      <div class="panel">
+        <h2 id="tplHeading">2. डिज़ाइन चुनें और डाउनलोड करें</h2>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterTemplates('all', this)">All (33)</button>
+          <button class="tab-btn" onclick="filterTemplates('free', this)">Free (4)</button>
+          <button class="tab-btn" onclick="filterTemplates('3', this)">₹3 (10)</button>
+          <button class="tab-btn" onclick="filterTemplates('5', this)">₹5 (9)</button>
+          <button class="tab-btn" onclick="filterTemplates('20', this)">Luxury ₹20 (10)</button>
+        </div>
+        <div class="template-grid" id="templateGrid"></div>
+
+        <div class="ctrl-row" style="margin-top:10px;grid-template-columns:1fr 1fr;">
+          <div class="field">
+            <label data-hi="अपना रंग चुनें (Custom Color)" data-en="Custom Accent Color">अपना रंग चुनें</label>
+            <input type="color" id="customColor" value="#821328" oninput="updateStyle()" style="height:32px;padding:2px;">
+          </div>
+          <div class="field">
+            <label data-hi="लिखावट बदलें (Font)" data-en="Font Style">लिखावट बदलें (Font)</label>
+            <select id="fontSelect" onchange="updateStyle()">
+              <option value="'Poppins','Noto Sans Devanagari',sans-serif">Modern Clean</option>
+              <option value="'Cinzel','Noto Sans Devanagari',serif">Royal Serif</option>
+              <option value="'Playfair Display','Noto Sans Devanagari',serif">Classic Elegant</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <button id="unlockBannerBtn" class="btn btn-unlock" style="display:none;" onclick="openUnlockModal()">
-        👑 यह प्रीमियम डिज़ाइन अनलॉक करें (वॉटरमार्क हटाएँ)
-      </button>
+      <div class="panel">
+        <div id="biodata-sheet">
+          <div class="sheet-inner" id="sheetInner">
+            <div class="sheet-header" id="sheetHeader">
+              <div class="sheet-symbol" id="p_symbol">🕉️</div>
+              <div class="sheet-heading" id="p_blessing">॥ श्री गणेशाय नमः ॥</div>
+              <div class="sheet-sub" id="p_title">विवाह बायोडाटा</div>
+            </div>
+            <div class="sheet-body">
+              <div class="sheet-info" id="previewBody"></div>
+              <div class="photo-box square" id="photoBox"><img id="p_photo" alt="Photo"></div>
+            </div>
+            <div class="wm-lock" id="wmLock">PREVIEW ONLY<br>UNLOCK TO DOWNLOAD</div>
+          </div>
+        </div>
 
-      <div class="actions">
-        <button class="btn btn-img" onclick="handleDownload('img')">📥 फोटो डाउनलोड (PNG)</button>
-        <button class="btn btn-pdf" onclick="handleDownload('pdf')">🖨️ PDF सेव / प्रिंट करें</button>
+        <div id="unlockedActions" class="btn-grid">
+          <button class="btn btn-png" onclick="downloadPNG()">🖼 फोटो (PNG)</button>
+          <button class="btn btn-pdf" onclick="downloadPDF()">📄 PDF सेव करें</button>
+          <a class="btn btn-wa" id="waShareBtn" target="_blank" rel="noopener">💬 WhatsApp पर भेजें</a>
+        </div>
+        <button class="btn btn-lock" id="unlockBtn" style="display:none;" onclick="openPayModal()">🔓 Pay &amp; Unlock</button>
       </div>
-    </section>
-  </main>
-
-  <!-- UNLOCK MODAL -->
-  <div id="unlockModal" class="modal-bg">
-    <div class="modal">
-      <h3>👑 प्रीमियम डिज़ाइन अनलॉक करें</h3>
-      <p id="modalText">इस डिज़ाइन को बिना वॉटरमार्क डाउनलोड करने के लिए पेमेंट करें।</p>
-      <div class="upi-box">
-        <strong>UPI ID:</strong> <span id="upiDisplay">your-upi@ybl</span><br />
-        <strong>राशि:</strong> <span id="priceDisplay">₹9</span>
-      </div>
-      <a id="waLink" class="wa-btn" href="#" target="_blank" rel="noopener">
-        WhatsApp पर स्क्रीनशॉट भेजकर कोड लें
-      </a>
-      <input id="codeInput" type="text" placeholder="यहाँ अनलॉक कोड डालें" style="text-align:center;" />
-      <button class="btn btn-img" style="width:100%;" onclick="verifyCode()">अनलॉक करें</button>
-      <div id="codeMsg" style="font-size:0.8rem; margin-top:6px; color:#dc2626;"></div>
-      <button class="close-btn" onclick="closeUnlockModal()">बंद करें</button>
     </div>
   </div>
+</div>
 
-  <footer>
-    <p><strong>Free & Royal Marriage Biodata Maker</strong> — प्राइवेट व सुरक्षित ऑनलाइन टूल</p>
-    <p style="margin-top:4px;">संपर्क (Contact): <a href="mailto:ay8218523@gmail.com">ay8218523@gmail.com</a></p>
-  </footer>
+<!-- Payment Modal -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal-box">
+    <button class="close-btn" onclick="closePayModal()">×</button>
+    <h3 style="color:var(--maroon);">Scan &amp; Unlock Design</h3>
+    <div class="pay-amt" id="modalAmt">₹5</div>
+    <p style="font-size:0.8rem;color:#4a2a20;">स्कैन करने पर नाम दिखेगा: <strong>Ajay Yadav</strong><br>PhonePe / GPay / Paytm से पे करें</p>
+    <div class="qr-wrap"><img src="qr.png" alt="Ajay Yadav PhonePe QR" onerror="this.alt='Please upload qr.png in repo';"></div>
+    <p style="font-size:0.72rem;color:#6b4b3e;">Union Bank of India • A/C ending 2783</p>
+    <input type="text" id="utrInput" class="utr-input" maxlength="16" placeholder="12-Digit UTR / Ref No. डालें">
+    <div class="msg-err" id="utrErr"></div>
+    <button class="btn btn-lock" style="margin-top:6px;" onclick="verifyUtr()">✅ Verify &amp; Unlock</button>
+    <a class="btn btn-wa" id="waPayLink" target="_blank" rel="noopener" style="margin-top:8px;">💬 WhatsApp पर स्क्रीनशॉट भेजें</a>
+  </div>
+</div>
 
-  <script>
-    // ====== यहाँ अपनी असली UPI ID और अनलॉक कोड बदल लेना ======
-    const UPI_ID = "your-upi@ybl";        // जैसे: 8928446550@ybl
-    const WHATSAPP_NO = "918928446550";   // 91 + 10 अंकों का नंबर
-    const UNLOCK_CODES = ["ROYAL9", "PRO19", "SHADI2026"]; // पेमेंट के बाद देने वाले कोड
-    // =========================================================
+<footer>Free &amp; Royal Marriage Biodata Maker — प्राइवेट व सुरक्षित ऑनलाइन टूल • संपर्क: ay8218523@gmail.com</footer>
+<script>
+const fieldDefs = [
+  { id:'name', sec:'personal', hi:'पूरा नाम', en:'Full Name', phHi:'जैसे: रोहित यादव', phEn:'e.g. Rohit Yadav' },
+  { id:'dob', sec:'personal', hi:'जन्म तिथि', en:'Date of Birth', phHi:'जैसे: 15 अगस्त 2000', phEn:'e.g. 15 Aug 2000' },
+  { id:'tob', sec:'personal', hi:'जन्म समय', en:'Time of Birth', phHi:'जैसे: सुबह 08:30 बजे', phEn:'e.g. 08:30 AM' },
+  { id:'pob', sec:'personal', hi:'जन्म स्थान', en:'Place of Birth', phHi:'जैसे: जौनपुर, उ.प्र.', phEn:'e.g. Jaunpur, UP' },
+  { id:'height', sec:'personal', hi:'ऊँचाई', en:'Height', phHi:'जैसे: 5 फीट 7 इंच', phEn:'e.g. 5 ft 7 in' },
+  { id:'complexion', sec:'personal', hi:'रंग', en:'Complexion', phHi:'जैसे: गोरा / साफ़', phEn:'e.g. Fair' },
+  { id:'caste', sec:'personal', hi:'धर्म / जाति', en:'Religion / Caste', phHi:'जैसे: हिन्दू / ...', phEn:'e.g. Hindu / ...' },
+  { id:'gotra', sec:'personal', hi:'गोत्र / राशि (वैकल्पिक)', en:'Gotra / Rashi (Optional)', phHi:'जैसे: कश्यप / मेष', phEn:'e.g. Kashyap / Aries' },
+  { id:'edu', sec:'personal', hi:'शिक्षा', en:'Education', phHi:'जैसे: B.A. / MBA', phEn:'e.g. B.A. / MBA' },
+  { id:'job', sec:'personal', hi:'नौकरी / व्यवसाय', en:'Occupation', phHi:'जैसे: निजी कंपनी / सरकारी', phEn:'e.g. Private / Govt Job' },
+  { id:'income', sec:'personal', hi:'वार्षिक आय (वैकल्पिक)', en:'Annual Income (Optional)', phHi:'जैसे: ₹5,00,000 प्रति वर्ष', phEn:'e.g. ₹5,00,000 / year', full:true },
+  { id:'father', sec:'family', hi:'पिता का नाम', en:"Father's Name", phHi:'पिता का नाम', phEn:"Father's Name" },
+  { id:'f_occ', sec:'family', hi:'पिता का व्यवसाय', en:"Father's Occupation", phHi:'जैसे: किसान / व्यवसाय', phEn:'e.g. Farmer / Business' },
+  { id:'mother', sec:'family', hi:'माता का नाम', en:"Mother's Name", phHi:'माता का नाम', phEn:"Mother's Name" },
+  { id:'m_occ', sec:'family', hi:'माता का कार्य', en:"Mother's Occupation", phHi:'जैसे: गृहिणी', phEn:'e.g. Homemaker' },
+  { id:'brothers', sec:'family', hi:'भाई (विवरण)', en:'Brothers', phHi:'जैसे: 1 भाई (विवाहित)', phEn:'e.g. 1 Brother (Married)' },
+  { id:'sisters', sec:'family', hi:'बहन (विवरण)', en:'Sisters', phHi:'जैसे: 1 बहन (अविवाहित)', phEn:'e.g. 1 Sister (Unmarried)' },
+  { id:'phone', sec:'contact', hi:'मोबाइल नंबर', en:'Mobile Number', phHi:'10 अंकों का नंबर', phEn:'10-digit number' },
+  { id:'mama', sec:'contact', hi:'मामा / ननिहाल (वैकल्पिक)', en:'Maternal Uncle / Place', phHi:'ग्राम / शहर का नाम', phEn:'Village / City name' },
+  { id:'addr', sec:'contact', hi:'पूरा पता', en:'Full Address', phHi:'ग्राम/मकान, पोस्ट, जिला, राज्य, पिनकोड', phEn:'Village/House, Post, Dist, State, PIN', full:true, area:true }
+];
 
-    const $ = id => document.getElementById(id);
-    let currentPrice = 0;
-    let isUnlocked = false;
+const templates = [
+  // 4 FREE
+  { id:'f1', name:'मैरून व गोल्ड', tier:'free', price:0, bg:'#fff9ee', fg:'#5a141e', border:'6px double #821328', inner:'1.5px solid #d4a03a', icon:'🕉️' },
+  { id:'f2', name:'क्रीम क्लासिक', tier:'free', price:0, bg:'#fdf8ee', fg:'#3d2b1f', border:'6px solid #b4832c', inner:'1px dashed #b4832c', icon:'ॐ' },
+  { id:'f3', name:'रॉयल ब्लू', tier:'free', price:0, bg:'#f4f8ff', fg:'#102a56', border:'6px double #1d4ed8', inner:'1.5px solid #60a5fa', icon:'❖' },
+  { id:'f4', name:'सिंपल प्रिंट', tier:'free', price:0, bg:'#ffffff', fg:'#222222', border:'4px solid #374151', inner:'1px solid #9ca3af', icon:'❀' },
+  // 10 SPECIAL (₹3)
+  { id:'s1', name:'Crimson Mandala', tier:'3', price:3, bg:'#7f1d1d', fg:'#fef3c7', border:'6px double #f5c55a', inner:'1.5px solid #f5c55a', icon:'❋' },
+  { id:'s2', name:'Peach Lotus', tier:'3', price:3, bg:'#fff1eb', fg:'#6b2135', border:'6px double #be123c', inner:'1.5px dashed #e11d48', icon:'🪷' },
+  { id:'s3', name:'Marigold Fest', tier:'3', price:3, bg:'#fffbeb', fg:'#713f12', border:'6px groove #eab308', inner:'2px solid #ca8a04', icon:'🌼' },
+  { id:'s4', name:'Peacock Teal', tier:'3', price:3, bg:'#0f3f45', fg:'#f8e4a8', border:'6px double #d8b25c', inner:'1.5px solid #5eead4', icon:'🦚' },
+  { id:'s5', name:'Rani Pink', tier:'3', price:3, bg:'#fdf2f8', fg:'#831843', border:'6px double #db2777', inner:'1.5px solid #f472b6', icon:'❖' },
+  { id:'s6', name:'Ivory Chakra', tier:'3', price:3, bg:'#faf7f0', fg:'#3f2e21', border:'6px double #8c6239', inner:'1.5px dashed #b08968', icon:'✺' },
+  { id:'s7', name:'Sunset Coral', tier:'3', price:3, bg:'#fff4ed', fg:'#7c2d12', border:'6px ridge #ea580c', inner:'1.5px solid #fb923c', icon:'✦' },
+  { id:'s8', name:'Mint Floral', tier:'3', price:3, bg:'#ecfdf5', fg:'#064e3b', border:'6px double #059669', inner:'1.5px dashed #34d399', icon:'✿' },
+  { id:'s9', name:'Golden Rings', tier:'3', price:3, bg:'#fefce8', fg:'#422006', border:'6px solid #a16207', inner:'2px double #eab308', icon:'💍' },
+  { id:'s10', name:'Shehnai Wine', tier:'3', price:3, bg:'#fdf4f5', fg:'#5b1128', border:'6px double #9f1239', inner:'1.5px solid #fb7185', icon:'🎶' },
+  // 9 PREMIUM (₹5)
+  { id:'p1', name:'Emerald Heritage', tier:'5', price:5, bg:'#0c3b2e', fg:'#f6e3b4', border:'8px double #dfb152', inner:'2px solid #dfb152', icon:'ॐ' },
+  { id:'p2', name:'Kalash Gold', tier:'5', price:5, bg:'#fffaf0', fg:'#6d1020', border:'8px double #b4832c', inner:'2px solid #8b1e2d', icon:'🪔' },
+  { id:'p3', name:'Rajwadi Blue', tier:'5', price:5, bg:'#112244', fg:'#f7dfa1', border:'8px double #d4a644', inner:'1.5px solid #93c5fd', icon:'❖' },
+  { id:'p4', name:'Rose Velvet', tier:'5', price:5, bg:'#5c162e', fg:'#ffe4e6', border:'8px double #f3c46c', inner:'1.5px dashed #fda4af', icon:'🌹' },
+  { id:'p5', name:'Sandalwood Art', tier:'5', price:5, bg:'#f7eedd', fg:'#4a2511', border:'8px ridge #9c6626', inner:'2px double #b07d3c', icon:'🪷' },
+  { id:'p6', name:'Sapphire Crest', tier:'5', price:5, bg:'#0e2c40', fg:'#f4dfaa', border:'8px double #d9ae54', inner:'1.5px solid #7dd3fc', icon:'✦' },
+  { id:'p7', name:'Sindoor Royal', tier:'5', price:5, bg:'#6a1019', fg:'#fff1d0', border:'8px groove #e3b34c', inner:'2px solid #e3b34c', icon:'卐' },
+  { id:'p8', name:'Lotus Arch', tier:'5', price:5, bg:'#fdf6f9', fg:'#6e1945', border:'8px double #b8326a', inner:'2px double #d4a03a', icon:'🌺' },
+  { id:'p9', name:'Champagne Silk', tier:'5', price:5, bg:'#faf3e3', fg:'#3d2a15', border:'8px double #c2953a', inner:'1.5px solid #c2953a', icon:'✨' },
+  // 10 ROYAL LUXURY (₹20)
+  { id:'l1', name:'Maharaja Maroon', tier:'20', price:20, bg:'linear-gradient(160deg,#3d0811,#6d1122,#2b050b)', fg:'#fae2a0', border:'9px double #e7ba58', inner:'2px solid #e7ba58', icon:'👑' },
+  { id:'l2', name:'Royal Navy Gold', tier:'20', price:20, bg:'linear-gradient(160deg,#09172e,#162f57,#071122)', fg:'#f9e3a8', border:'9px double #e4b650', inner:'2px solid #e4b650', icon:'👑' },
+  { id:'l3', name:'Peacock Emerald', tier:'20', price:20, bg:'linear-gradient(160deg,#052c25,#0b4f41,#04201b)', fg:'#f8e4a8', border:'9px double #deb24f', inner:'2px solid #deb24f', icon:'🦚' },
+  { id:'l4', name:'Vintage Palatial', tier:'20', price:20, bg:'linear-gradient(160deg,#2c1015,#521b23,#1f0a0e)', fg:'#f7dda0', border:'9px ridge #d9a743', inner:'2px double #f0ca72', icon:'🏰' },
+  { id:'l5', name:'Gold Foil Noir', tier:'20', price:20, bg:'linear-gradient(160deg,#141414,#29231a,#0d0d0d)', fg:'#f6d784', border:'9px double #d4a63a', inner:'2px solid #f0c96c', icon:'✨' },
+  { id:'l6', name:'Imperial Purple', tier:'20', price:20, bg:'linear-gradient(160deg,#250c36,#42185c,#1b0729)', fg:'#fae4a6', border:'9px double #e2b552', inner:'2px solid #e2b552', icon:'👑' },
+  { id:'l7', name:'Udaipur Ruby', tier:'20', price:20, bg:'linear-gradient(160deg,#4a0918,#7d1329,#360611)', fg:'#ffefc4', border:'9px double #f2c464', inner:'2px dashed #f2c464', icon:'❖' },
+  { id:'l8', name:'Jaipur Jade', tier:'20', price:20, bg:'linear-gradient(160deg,#08302e,#125450,#062120)', fg:'#f8e4a8', border:'9px groove #d9af4f', inner:'2px solid #d9af4f', icon:'❋' },
+  { id:'l9', name:'Obsidian Crown', tier:'20', price:20, bg:'linear-gradient(160deg,#111827,#1f2937,#0b0f19)', fg:'#fde68a', border:'9px double #eab308', inner:'2px solid #eab308', icon:'👑' },
+  { id:'l10', name:'Nizam Bronze', tier:'20', price:20, bg:'linear-gradient(160deg,#2e1c11,#54331f,#21130b)', fg:'#fae3ad', border:'9px double #dfa94c', inner:'2px solid #dfa94c', icon:'🪔' }
+];
 
-    $("upiDisplay").textContent = UPI_ID;
+let lang = 'hi';
+let selectedTpl = templates[0];
+let currentFilter = 'all';
+let customFields = JSON.parse(localStorage.getItem('bio_custom') || '[]');
+const unlockedIds = new Set(JSON.parse(localStorage.getItem('unlocked_biodata') || '[]'));
 
-    function rowHTML(label, val) {
-      if (!val || !val.trim()) return "";
-      return `<tr><td class="k">${label}</td><td class="sep">:</td><td>${val.trim()}</td></tr>`;
-    }
-
-    function updatePreview() {
-      $("pGod").textContent = $("fGod").value || "॥ श्री गणेशाय नमः ॥";
-      $("pHeading").textContent = $("fHeading").value || "विवाह बायोडाटा";
-
-      $("pPersonal").innerHTML = [
-        rowHTML("नाम", $("fName").value || "आपका पूरा नाम"),
-        rowHTML("जन्म तिथि", $("fDob").value),
-        rowHTML("जन्म समय", $("fTime").value),
-        rowHTML("जन्म स्थान", $("fPlace").value),
-        rowHTML("ऊँचाई", $("fHeight").value),
-        rowHTML("रंग", $("fColor").value),
-        rowHTML("धर्म / जाति", $("fCaste").value),
-        rowHTML("गोत्र / राशि", $("fGotra").value),
-        rowHTML("शिक्षा", $("fEdu").value),
-        rowHTML("नौकरी / व्यवसाय", $("fJob").value),
-        rowHTML("वार्षिक आय", $("fIncome").value),
-      ].join("");
-
-      $("pFamily").innerHTML = [
-        rowHTML("पिता का नाम", $("fFather").value),
-        rowHTML("पिता का व्यवसाय", $("fFatherJob").value),
-        rowHTML("माता का नाम", $("fMother").value),
-        rowHTML("माता का कार्य", $("fMotherJob").value),
-           rowHTML("भाई", $("fBrother").value),
-        rowHTML("बहन", $("fSister").value),
-      ].join("") || `<tr><td colspan="3" style="opacity:0.7;">पारिवारिक जानकारी यहाँ दिखेगी</td></tr>`;
-
-      $("pContact").innerHTML = [
-        rowHTML("मोबाइल नंबर", $("fPhone").value),
-        rowHTML("मामा / ननिहाल", $("fMama").value),
-        rowHTML("पता", $("fAddress").value),
-      ].join("") || `<tr><td colspan="3" style="opacity:0.7;">पता और संपर्क यहाँ दिखेगा</td></tr>`;
-    }
-
-    function selectTheme(themeClass, price, btn) {
-      const card = $("biodataCard");
-      currentPrice = price;
-      card.className = "biodata " + themeClass;
-      document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const locked = price > 0 && !isUnlocked;
-      card.classList.toggle("is-locked", locked);
-      $("unlockBannerBtn").style.display = locked ? "block" : "none";
-      if (locked) {
-        $("unlockBannerBtn").textContent = `👑 ₹${price} में यह प्रीमियम डिज़ाइन अनलॉक करें`;
-      }
-    }
-
-    function openUnlockModal() {
-      $("priceDisplay").textContent = `₹${currentPrice}`;
-      $("codeMsg").textContent = "";
-      $("waLink").href = `https://wa.me/${WHATSAPP_NO}?text=${encodeURIComponent(`नमस्ते, मैंने ₹${currentPrice} प्रीमियम बायोडाटा के लिए UPI पेमेंट कर दिया है। कृपया अनलॉक कोड दें।`)}`;
-      $("unlockModal").classList.add("open");
-    }
-
-    function closeUnlockModal() {
-      $("unlockModal").classList.remove("open");
-    }
-
-    function verifyCode() {
-      const entered = $("codeInput").value.trim().toUpperCase();
-      if (UNLOCK_CODES.includes(entered)) {
-        isUnlocked = true;
-        $("biodataCard").classList.remove("is-locked");
-        $("unlockBannerBtn").style.display = "none";
-        closeUnlockModal();
-        alert("बधाई हो! आपका प्रीमियम डिज़ाइन अनलॉक हो गया है। अब आप बिना वॉटरमार्क डाउनलोड कर सकते हैं।");
-      } else {
-        $("codeMsg").textContent = "गलत कोड है। कृपया सही कोड डालें या WhatsApp पर संपर्क करें।";
-      }
-    }
-
-    function handleDownload(type) {
-      if (currentPrice > 0 && !isUnlocked) {
-        openUnlockModal();
-        return;
-      }
-      if (type === "pdf") {
-        window.print();
-        return;
-      }
-      html2canvas($("biodataCard"), { scale: 2, useCORS: true }).then(canvas => {
-        const link = document.createElement("a");
-        link.download = "marriage-biodata.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      });
-    }
-
-    $("fPhoto").addEventListener("change", function () {
-      const file = this.files[0];
-      if (!file) { $("pPhoto").style.display = "none"; return; }
-      const reader = new FileReader();
-      reader.onload = e => {
-        $("pPhoto").src = e.target.result;
-        $("pPhoto").style.display = "block";
-      };
-      reader.readAsDataURL(file);
+function buildForm() {
+  ['personal','family','contact'].forEach(sec => {
+    const wrap = document.getElementById(sec + 'Fields');
+    wrap.innerHTML = '';
+    fieldDefs.filter(f => f.sec === sec).forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'field' + (f.full ? ' full' : '');
+      const tag = f.area ? `<textarea id="f_${f.id}" placeholder="${lang==='hi'?f.phHi:f.phEn}"></textarea>` : `<input id="f_${f.id}" placeholder="${lang==='hi'?f.phHi:f.phEn}">`;
+      div.innerHTML = `<label data-hi="${f.hi}" data-en="${f.en}">${lang==='hi'?f.hi:f.en}</label><div class="input-wrap">${tag}<button class="mic-btn" type="button" onclick="startVoice('f_${f.id}', this)">🎤</button></div>`;
+      wrap.appendChild(div);
+      const el = div.querySelector('input,textarea');
+      el.value = localStorage.getItem('bio_' + f.id) || '';
+      el.addEventListener('input', () => { localStorage.setItem('bio_' + f.id, el.value); renderPreview(); });
     });
+  });
+  document.getElementById('f_blessing').value = localStorage.getItem('bio_blessing') || '॥ श्री गणेशाय नमः ॥';
+  document.getElementById('f_title').value = localStorage.getItem('bio_title') || (lang==='hi'?'विवाह बायोडाटा':'Marriage Biodata');
+  ['f_blessing','f_title'].forEach(id => {
+    document.getElementById(id).oninput = e => { localStorage.setItem('bio_' + id.slice(2), e.target.value); renderPreview(); };
+  });
+  renderCustomInputs();
+}
 
-    document.querySelectorAll("input, textarea").forEach(el => {
-      if (el.type !== "file" && el.id !== "codeInput") el.addEventListener("input", updatePreview);
-    });
+function renderCustomInputs() {
+  const wrap = document.getElementById('customFieldsWrap');
+  wrap.innerHTML = '';
+  customFields.forEach((cf, i) => {
+    const row = document.createElement('div');
+    row.className = 'custom-item';
+    row.innerHTML = `<input placeholder="${lang==='hi'?'शीर्षक (जैसे: हॉबी)':'Label (e.g. Hobby)'}" value="${cf.label}" oninput="updateCustom(${i},'label',this.value)">
+                     <input placeholder="${lang==='hi'?'विवरण':'Value'}" value="${cf.val}" oninput="updateCustom(${i},'val',this.value)">
+                     <button type="button" class="del-btn" onclick="delCustom(${i})">×</button>`;
+    wrap.appendChild(row);
+  });
+}
+function addCustomField() { customFields.push({ label:'', val:'' }); saveCustom(); renderCustomInputs(); renderPreview(); }
+function updateCustom(i, k, v) { customFields[i][k] = v; saveCustom(); renderPreview(); }
+function delCustom(i) { customFields.splice(i, 1); saveCustom(); renderCustomInputs(); renderPreview(); }
+function saveCustom() { localStorage.setItem('bio_custom', JSON.stringify(customFields)); }
 
-    updatePreview();
-  </script>
-</body>
-</html>
+function setLang(newLang) {
+  lang = newLang;
+  document.getElementById('btnHi').classList.toggle('active', lang==='hi');
+  document.getElementById('btnEn').classList.toggle('active', lang==='en');
+  document.querySelectorAll('[data-hi]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
+  document.getElementById('formHeading').textContent = lang==='hi' ? '1. अपनी जानकारी भरें' : '1. Enter Your Details';
+  document.getElementById('tplHeading').textContent = lang==='hi' ? '2. डिज़ाइन चुनें और डाउनलोड करें' : '2. Choose Design & Download';
+  document.getElementById('addFieldBtn').textContent = lang==='hi' ? '+ नया विवरण जोड़ें' : '+ Add Custom Field';
+  document.getElementById('voiceTip').textContent = lang==='hi' ? '🎤 हर खाने के बगल में माइक दबाकर बोलें और अपने-आप भरें। (अगर माइक काम न करे तो Chrome ब्राउज़र में खोलें।)' : '🎤 Tap the mic next to any field to speak & auto-fill. (Use Chrome if mic does not respond.)';
+  buildForm();
+  renderPreview();
+}
+
+function startVoice(inputId, btn) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert(lang==='hi' ? 'वॉइस टाइपिंग के लिए कृपया Google Chrome में खोलें।' : 'Please open in Google Chrome for voice input.'); return; }
+  const rec = new SR();
+  rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  rec.interimResults = false;
+  btn.classList.add('listening');
+  rec.onresult = e => {
+    const txt = e.results[0][0].transcript;
+    const el = document.getElementById(inputId);
+    el.value = el.value ? (el.value + ' ' + txt) : txt;
+    el.dispatchEvent(new Event('input'));
+  };
+  rec.onend = () => btn.classList.remove('listening');
+  rec.onerror = () => btn.classList.remove('listening');
+  rec.start();
+}
+
+function renderTemplates() {
+  const grid = document.getElementById('templateGrid');
+  grid.innerHTML = '';
+  const list = currentFilter === 'all' ? templates : templates.filter(t => t.tier === currentFilter);
+  list.forEach(t => {
+    const ok = t.price === 0 || unlockedIds.has(t.id);
+    const card = document.createElement('div');
+    card.className = 'tpl-card' + (selectedTpl.id === t.id ? ' selected' : '');
+    card.onclick = () => { selectedTpl = t; document.getElementById('symbolSelect').value = t.icon; renderTemplates(); updateStyle(); };
+    const bCls = t.price === 0 ? 'b-free' : (ok ? 'b-ok' : 'b-' + t.tier);
+    const bTxt = t.price === 0 ? (lang==='hi'?'फ्री':'FREE') : (ok ? 'UNLOCKED' : '₹' + t.price);
+    card.innerHTML = `<div class="tpl-swatch" style="background:${t.bg};color:${t.fg};border:${t.inner};">${t.icon}</div><div class="tpl-name">${t.name}</div><span class="badge ${bCls}">${bTxt}</span>`;
+    grid.appendChild(card);
+  });
+}
+
+function filterTemplates(tier, btn) {
+  currentFilter = tier;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTemplates();
+}
+
+function updateStyle() {
+  const sheet = document.getElementById('biodata-sheet');
+  const inner = document.getElementById('sheetInner');
+  const customCol = document.getElementById('customColor').value;
+  sheet.style.background = selectedTpl.bg;
+  sheet.style.color = selectedTpl.fg;
+  sheet.style.border = selectedTpl.border;
+  inner.style.border = selectedTpl.inner;
+  sheet.style.fontFamily = document.getElementById('fontSelect').value;
+  document.getElementById('p_symbol').textContent = document.getElementById('symbolSelect').value;
+  if (selectedTpl.tier === 'free') {
+    document.getElementById('sheetHeader').style.borderBottomColor = customCol;
+  } else {
+    document.getElementById('sheetHeader').style.borderBottomColor = selectedTpl.fg;
+  }
+
+  const ok = selectedTpl.price === 0 || unlockedIds.has(selectedTpl.id);
+  document.getElementById('wmLock').style.display = ok ? 'none' : 'flex';
+  document.getElementById('unlockedActions').style.display = ok ? 'grid' : 'none';
+  document.getElementById('unlockBtn').style.display = ok ? 'none' : 'block';
+  document.getElementById('unlockBtn').textContent = `🔓 Pay ₹${selectedTpl.price} & Unlock (${selectedTpl.name})`;
+  renderPreview();
+}
+
+function renderPreview() {
+  document.getElementById('p_blessing').textContent = document.getElementById('f_blessing').value;
+  document.getElementById('p_title').textContent = document.getElementById('f_title').value;
+  const wrap = document.getElementById('previewBody');
+  const sections = [
+    { key:'personal', hi:'व्यक्तिगत विवरण', en:'Personal Details' },
+    { key:'family', hi:'पारिवारिक विवरण', en:'Family Details' },
+    { key:'contact', hi:'संपर्क विवरण', en:'Contact Details' }
+  ];
+  let html = '';
+  sections.forEach(s => {
+    const rows = fieldDefs.filter(f => f.sec === s.key).map(f => {
+      const val = (document.getElementById('f_' + f.id)?.value || '').trim();
+      return val ? `<div class="p-row"><strong>${lang==='hi'?f.hi:f.en}</strong><span>: ${val}</span></div>` : '';
+    }).join('');
+    if (rows) html += `<div class="p-sec">${lang==='hi'?s.hi:s.en}</div>${rows}`;
+  });
+  const cRows = customFields.filter(c => c.label.trim() && c.val.trim()).map(c => `<div class="p-row"><strong>${c.label}</strong><span>: ${c.val}</span></div>`).join('');
+  if (cRows) html += `<div class="p-sec">${lang==='hi'?'अन्य विवरण':'Other Details'}</div>${cRows}`;
+  if (!html) html = `<div style="opacity:0.65;padding:20px 0;">${lang==='hi'?'फॉर्म भरें या माइक से बोलें — प्रीव्यू यहाँ दिखेगा।':'Fill details or use mic — preview appears here.'}</div>`;
+  wrap.innerHTML = html;
+
+  const nm = document.getElementById('f_name')?.value || 'Biodata';
+  document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent('मेरा विवाह बायोडाटा (' + nm + ') देखें: ' + location.href)}`;
+}
+
+document.getElementById('photoInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  const box = document.getElementById('photoBox');
+  if (!file) { box.style.display = 'none'; return; }
+  const r = new FileReader();
+  r.onload = ev => { document.getElementById('p_photo').src = ev.target.result; box.style.display = 'block'; updatePhotoStyle(); };
+  r.readAsDataURL(file);
+});
+
+function updatePhotoStyle() {
+  const box = document.getElementById('photoBox');
+  box.className = 'photo-box ' + document.getElementById('photoFrame').value;
+  const z = document.getElementById('photoZoom').value;
+  const y = document.getElementById('photoPos').value;
+  document.getElementById('p_photo').style.transform = `scale(${z}) translateY(${y}px)`;
+}
+
+function resetAll() {
+  if (!confirm(lang==='hi' ? 'क्या आप नया बायोडाटा शुरू करने के लिए सारा डेटा साफ़ करना चाहते हैं?' : 'Clear all fields to start a new biodata?')) return;
+  fieldDefs.forEach(f => localStorage.removeItem('bio_' + f.id));
+  localStorage.removeItem('bio_custom');
+  customFields = [];
+  document.getElementById('photoBox').style.display = 'none';
+  document.getElementById('photoInput').value = '';
+  buildForm();
+  renderPreview();
+}
+
+function openPayModal() {
+  document.getElementById('modalAmt').textContent = `₹${selectedTpl.price} • ${selectedTpl.name}`;
+  document.getElementById('utrErr').textContent = '';
+  document.getElementById('utrInput').value = '';
+  const waMsg = encodeURIComponent(`Hello Ajay ji, maine "${selectedTpl.name}" biodata design ke liye ₹${selectedTpl.price} pay kar diya hai. Yeh raha payment screenshot.`);
+  document.getElementById('waPayLink').href = `https://wa.me/918928446550?text=${waMsg}`;
+  document.getElementById('payModal').classList.add('show');
+}
+function closePayModal() { document.getElementById('payModal').classList.remove('show'); }
+function verifyUtr() {
+  const utr = document.getElementById('utrInput').value.trim();
+  if (!/^\d{12}$/.test(utr)) {
+    document.getElementById('utrErr').textContent = lang==='hi' ? 'कृपया सही 12 अंकों का UTR नंबर डालें।' : 'Please enter a valid 12-digit UTR number.';
+    return;
+  }
+  unlockedIds.add(selectedTpl.id);
+  localStorage.setItem('unlocked_biodata', JSON.stringify([...unlockedIds]));
+  closePayModal();
+  renderTemplates();
+  updateStyle();
+}
+
+async function downloadPNG() {
+  const canvas = await html2canvas(document.getElementById('biodata-sheet'), { scale: 2.5, useCORS: true });
+  const a = document.createElement('a');
+  const nm = (document.getElementById('f_name')?.value || 'Biodata').replace(/\s+/g,'_');
+  a.download = `${nm}_${selectedTpl.name.replace(/\s+/g,'_')}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+async function downloadPDF() {
+  const canvas = await html2canvas(document.getElementById('biodata-sheet'), { scale: 2.5, useCORS: true });
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF('p', 'mm', 'a4');
+  const w = pdf.internal.pageSize.getWidth();
+  const h = (canvas.height * w) / canvas.width;
+  pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, w, Math.min(h, pdf.internal.pageSize.getHeight()));
+  const nm = (document.getElementById('f_name')?.value || 'Biodata').replace(/\s+/g,'_');
+  pdf.save(`${nm}_${selectedTpl.name.replace(/\s+/g,'_')}.pdf`);
+}
+
+buildForm();
+renderTemplates();
+updateStyle();
+</script>
+</
